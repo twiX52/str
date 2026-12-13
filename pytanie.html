@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sekretne Archiwum - Tajemnica 💙💜</title>
+<title>Pytanie 💙💜</title>
+
+<!-- Przyspieszenie ładowania odtwarzacza YouTube -->
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<script src="https://www.youtube.com/iframe_api" async></script>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>">
 
@@ -21,20 +28,20 @@ body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     overflow-y: auto;
     overflow-x: hidden;
-    /* Kolor tła strony (gradient) - tutaj zmieniasz odcienie fioletu/niebieskiego */
     background: linear-gradient(135deg, #312e81, #4f46e5, #7c3aed, #8b5cf6);
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
-    padding: 30px 10px;
+    padding: 30px 10px 20px;
+    transition: background 0.6s ease;
 }
 
-/* Animowane plamy światła w tle */
 .glow {
     position: fixed;
     width: 300px;
@@ -44,6 +51,7 @@ body {
     filter: blur(30px);
     animation: float 8s infinite ease-in-out;
     pointer-events: none;
+    z-index: 1;
 }
 
 .glow:nth-child(1) { top: -100px; left: -100px; }
@@ -55,7 +63,6 @@ body {
     50% { transform: translate(20px, -30px); }
 }
 
-/* Przycisk powrotu do menu (w lewym górnym rogu) */
 .back-to-lobby {
     position: absolute;
     top: 20px;
@@ -67,13 +74,695 @@ body {
     padding: 6px 14px;
     border-radius: 20px;
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.3s ease;
     z-index: 20;
 }
 
 .back-to-lobby:hover {
     background: rgba(255, 255, 255, 0.3);
     transform: scale(1.05);
+}
+
+/* ====================================================
+   ŚWIĄTECZNE DEKORACJE BOCZNE I GÓRNE
+==================================================== */
+.christmas-decor {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+body.theme-christmas .christmas-decor {
+    display: block;
+}
+
+.christmas-side-art {
+    position: fixed;
+    top: 50%;
+    width: 145px;
+    height: 280px;
+    transform: translateY(-50%);
+    opacity: 0.92;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.38));
+    animation: sideArtFloat 4.5s ease-in-out infinite;
+}
+
+.christmas-side-art.left {
+    left: 18px;
+}
+
+.christmas-side-art.right {
+    right: 18px;
+    animation-delay: 1.5s;
+}
+
+.secret-gift-trigger {
+    pointer-events: auto;
+    cursor: pointer;
+    transform-origin: 80px 210px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.secret-gift-trigger:hover {
+    filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.85));
+}
+
+.secret-gift-trigger:active {
+    transform: scale(0.92);
+}
+
+@keyframes giftWiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-7deg) scale(1.08); }
+    50% { transform: rotate(7deg) scale(1.08); }
+    75% { transform: rotate(-4deg) scale(1.04); }
+}
+
+.gift-wiggle {
+    animation: giftWiggle 0.4s ease;
+}
+
+@keyframes sideArtFloat {
+    0%, 100% { transform: translateY(-50%) rotate(0deg); }
+    50% { transform: translateY(calc(-50% - 10px)) rotate(1.5deg); }
+}
+
+.christmas-lights-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 26px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 12px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent);
+}
+
+.bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50%;
+    margin-top: 4px;
+    animation: bulbGlow 1.8s infinite alternate ease-in-out;
+}
+
+.bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+.bulb:nth-child(4n+2) { background: #fde047; box-shadow: 0 0 10px #fde047; animation-delay: 0.4s; }
+.bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0.8s; }
+.bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 1.2s; }
+
+@keyframes bulbGlow {
+    from { opacity: 0.55; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1.08); }
+}
+
+/* ====================================================
+   PANEL TEKSTU PIOSENKI (KARAOKE)
+==================================================== */
+.lyrics-panel {
+    position: fixed;
+    right: 175px;
+    top: 50%;
+    transform: translateY(-50%) translateX(30px) scale(0.95);
+    width: 260px;
+    height: 350px;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(253, 224, 71, 0.42);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(253, 224, 71, 0.14);
+    padding: 14px;
+    color: #ffffff;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 0.35s ease, height 0.35s ease;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.lyrics-panel.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) scale(1);
+}
+
+/* Gdy otwarta jest galeria zdjęć lub romantyczne GIF-y, panel tekstu unosi się wyżej */
+body.gallery-open .lyrics-panel,
+body.question-answered .lyrics-panel {
+    top: 38px;
+    right: 175px;
+    height: 220px;
+    transform: translateY(0) translateX(30px) scale(0.95);
+}
+
+body.gallery-open .lyrics-panel.open,
+body.question-answered .lyrics-panel.open {
+    transform: translateY(0) translateX(0) scale(1);
+}
+
+.lyrics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lyrics-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #fef08a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lyrics-close-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lyrics-close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.lyrics-manual-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.lyrics-manual-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    padding: 5px 8px;
+    color: #ffffff;
+    font-size: 11px;
+    outline: none;
+}
+
+.lyrics-manual-input:focus {
+    border-color: #fde047;
+}
+
+.lyrics-manual-btn {
+    background: rgba(253, 224, 71, 0.22);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    color: #fef9c3;
+    border-radius: 9px;
+    padding: 0 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.lyrics-manual-btn:hover {
+    background: rgba(253, 224, 71, 0.35);
+}
+
+.lyrics-scroll-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 6px;
+    text-align: center;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(253, 224, 71, 0.4) transparent;
+}
+
+.lyrics-scroll-box::-webkit-scrollbar {
+    width: 4px;
+}
+
+.lyrics-scroll-box::-webkit-scrollbar-thumb {
+    background: rgba(253, 224, 71, 0.4);
+    border-radius: 4px;
+}
+
+.lyric-line {
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.48);
+    padding: 5px 4px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.lyric-line:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.lyric-line.active {
+    color: #fef08a;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(253, 224, 71, 0.7);
+    background: rgba(253, 224, 71, 0.12);
+    transform: scale(1.03);
+}
+
+.lyric-line.plain-text {
+    color: rgba(255, 255, 255, 0.88);
+    cursor: default;
+    padding: 3px 4px;
+}
+
+.lyrics-info-msg {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 30px;
+    line-height: 1.4;
+}
+
+/* ====================================================
+   UKRYTE OKIENKO ODTWARZACZA YOUTUBE
+==================================================== */
+.yt-music-modal {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 350px;
+    max-width: calc(100vw - 48px);
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    border-radius: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(220, 38, 38, 0.25);
+    padding: 16px;
+    color: #ffffff;
+    z-index: 10000;
+    transform: translateY(130%) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.yt-music-modal.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.yt-music-modal.open.minimized {
+    transform: translateY(calc(100% - 52px)) scale(1);
+}
+
+.yt-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.yt-modal-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #fef08a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.yt-header-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.yt-icon-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.yt-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.yt-search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.yt-search-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 9px 12px;
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+}
+
+.yt-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.yt-search-input:focus {
+    border-color: #fde047;
+}
+
+.yt-search-btn {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    color: #fef9c3;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 0 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.yt-search-btn:hover {
+    transform: scale(1.04);
+}
+
+.yt-video-wrapper {
+    width: 100%;
+    height: 155px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000000;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+}
+
+.yt-video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.yt-now-playing {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.yt-track-title {
+    font-size: 12px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.yt-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.yt-ctrl-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.yt-ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.yt-ctrl-btn.lyrics-active {
+    background: rgba(253, 224, 71, 0.28);
+    color: #fef08a;
+    border: 1px solid rgba(253, 224, 71, 0.5);
+}
+
+.yt-results-list {
+    max-height: 135px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.yt-result-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 6px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    text-align: left;
+}
+
+.yt-result-item:hover {
+    background: rgba(253, 224, 71, 0.2);
+}
+
+.yt-result-item.active-song {
+    background: rgba(220, 38, 38, 0.38);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+}
+
+.yt-result-thumb {
+    width: 44px;
+    height: 32px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.yt-result-name {
+    font-size: 12px;
+    color: #f8fafc;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.yt-status-msg {
+    font-size: 11px;
+    color: rgba(254, 240, 138, 0.85);
+    margin-top: 6px;
+    line-height: 1.35;
+}
+
+/* ====================================================
+   PRZELATUJĄCA OSOBA JAKO MIKOŁAJ W POWIĘKSZONYCH (2x) SANIACH
+==================================================== */
+.santa-flyby {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 1080px;
+    height: 370px;
+    pointer-events: none;
+    z-index: 9500;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+    will-change: transform;
+}
+
+.santa-flyby.flying-ltr {
+    display: block;
+    animation: santaLeftToRight 10s linear forwards;
+}
+
+.santa-flyby.flying-rtl {
+    display: block;
+    animation: santaRightToLeft 10s linear forwards;
+}
+
+.santa-flyby-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.santa-flyby.flying-rtl .santa-flyby-inner {
+    transform: scaleX(-1);
+    transform-origin: center center;
+}
+
+.sleigh-magic-aura {
+    position: absolute;
+    left: 10px;
+    top: 185px;
+    width: 240px;
+    height: 110px;
+    background: radial-gradient(ellipse at right center, rgba(254, 240, 138, 0.75) 0%, rgba(168, 85, 247, 0.45) 45%, rgba(56, 189, 248, 0) 75%);
+    filter: blur(12px);
+    z-index: 0;
+    pointer-events: none;
+    animation: auraPulse 0.7s infinite alternate ease-in-out;
+}
+
+@keyframes auraPulse {
+    from { transform: scaleX(0.92) scaleY(0.9); opacity: 0.7; }
+    to { transform: scaleX(1.15) scaleY(1.1); opacity: 1; }
+}
+
+.magic-trail-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9499;
+    overflow: hidden;
+}
+
+.magic-particle {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: magicFall var(--fall-duration, 1.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.magic-particle.star {
+    line-height: 1;
+    text-shadow: 0 0 8px currentColor, 0 0 16px #ffffff;
+}
+
+.magic-particle.orb {
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor, 0 0 20px #ffffff;
+}
+
+@keyframes magicFall {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        transform: translate3d(calc(var(--drift-x) * 0.2), 14px, 0) scale(1.15) rotate(45deg);
+        opacity: 1;
+    }
+    60% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translate3d(var(--drift-x), var(--fall-y, 180px), 0) scale(0.1) rotate(220deg);
+        opacity: 0;
+    }
+}
+
+.sleigh-back-svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Maska / przycięcie postaci siedzącej w saniach (2x większa) */
+.sleigh-rider-mask {
+    position: absolute;
+    left: 170px;
+    top: 0px;
+    width: 250px;
+    height: 280px;
+    z-index: 2;
+    clip-path: inset(0% 0% 14% 0% round 18px);
+    -webkit-clip-path: inset(0% 0% 14% 0% round 18px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.sleigh-rider-photo {
+    width: 280px;
+    height: 300px;
+    object-fit: contain;
+    object-position: center top;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+}
+
+.sleigh-front-svg {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.santa-flyby.flying-rtl .sleigh-rider-photo {
+    transform: scaleX(-1);
+}
+
+@keyframes santaLeftToRight {
+    0% {
+        transform: translate3d(-1140px, 0px, 0) rotate(-1.5deg);
+    }
+    25% {
+        transform: translate3d(18vw, -8px, 0) rotate(0.8deg);
+    }
+    50% {
+        transform: translate3d(42vw, 5px, 0) rotate(-1.2deg);
+    }
+    75% {
+        transform: translate3d(68vw, -7px, 0) rotate(0.8deg);
+    }
+    100% {
+        transform: translate3d(calc(100vw + 120px), 0px, 0) rotate(-1.5deg);
+    }
+}
+
+@keyframes santaRightToLeft {
+    0% {
+        transform: translate3d(calc(100vw + 120px), 0px, 0) rotate(-1.5deg);
+    }
+    25% {
+        transform: translate3d(68vw, -8px, 0) rotate(0.8deg);
+    }
+    50% {
+        transform: translate3d(42vw, 5px, 0) rotate(-1.2deg);
+    }
+    75% {
+        transform: translate3d(18vw, -7px, 0) rotate(0.8deg);
+    }
+    100% {
+        transform: translate3d(-1140px, 0px, 0) rotate(-1.5deg);
+    }
 }
 
 /* ====================================================
@@ -92,6 +781,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
     margin: auto;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
 }
 
 .gate-card h2 {
@@ -100,7 +790,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Pola tekstowe w bramce (imię, data) */
 .gate-input {
     width: 100%;
     padding: 14px 20px;
@@ -113,11 +802,11 @@ body {
     color: #312e81;
     font-weight: bold;
     margin-bottom: 20px;
+    transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 .gate-input:focus { border-color: #a855f7; }
 
-/* Przyciski w bramce */
 .gate-btn {
     background: linear-gradient(135deg, #6366f1, #a855f7);
     color: white;
@@ -128,12 +817,11 @@ body {
     border-radius: 50px;
     cursor: pointer;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, background 0.3s ease;
 }
 
 .gate-btn:hover { transform: scale(1.05); }
 
-/* Komunikat o błędnym imieniu/dacie */
 .wrong-box {
     display: none;
     margin-top: 25px;
@@ -213,7 +901,6 @@ body {
     margin-bottom: 25px;
 }
 
-/* Przycisk przełączania trybu Chibi na dole */
 .chibi-toggle-btn {
     background: linear-gradient(135deg, #ec4899, #8b5cf6);
     color: white;
@@ -224,7 +911,7 @@ body {
     border-radius: 30px;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
 }
 
 .chibi-toggle-btn:hover {
@@ -232,7 +919,6 @@ body {
     box-shadow: 0 12px 25px rgba(236, 72, 153, 0.4);
 }
 
-/* Kafelki głównych zdjęć */
 .photo-tile {
     position: relative;
     width: 320px;
@@ -245,7 +931,7 @@ body {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
     cursor: pointer;
     transform-origin: bottom center;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, background 0.4s ease;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, background 0.4s ease, border-color 0.3s ease;
 }
 
 @media (min-width: 769px) {
@@ -267,7 +953,6 @@ body {
     background: rgba(255, 255, 255, 0.22);
 }
 
-/* Kontener na główne zdjęcie */
 .photo-wrapper {
     width: 100%;
     height: 300px;
@@ -296,10 +981,6 @@ body {
     text-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-/* ====================================================
-   SEKRETNE OKIENKA (WYŁĄCZONE ROZMYCIE / BLUR DLA CZYTELNOŚCI NAPISÓW)
-==================================================== */
-
 .secret-slot {
     position: absolute;
     top: 50%;
@@ -308,8 +989,8 @@ body {
     width: 210px;  
     height: 270px; 
     background: linear-gradient(135deg, rgba(56, 189, 248, 1), rgba(37, 99, 235, 1));
-    backdrop-filter: none;          /* WYŁĄCZENIE BLURA DLA OKIENKA SEKRETU */
-    -webkit-backdrop-filter: none;  /* WYŁĄCZENIE BLURA DLA SAFARI */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-radius: 16px;
     padding: 10px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
@@ -340,7 +1021,7 @@ body {
     color: #ffffff;
     font-size: 13px;
     font-weight: bold;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* Czysty, ostry cień zamiast rozmycia tła */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 /* ====================================================
@@ -349,7 +1030,7 @@ body {
 .card {
     display: none;
     position: relative;
-    z-index: 5;
+    z-index: 10;
     width: 90%;
     max-width: 550px;
     padding: 50px 25px 35px;
@@ -361,6 +1042,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
     margin: auto;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .heart {
@@ -409,7 +1091,7 @@ button.action-btn {
 .yes {
     color: white;
     background: linear-gradient(135deg, #6366f1, #a855f7);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
 }
 
 .yes:hover {
@@ -422,6 +1104,7 @@ button.action-btn {
     background: rgba(255, 255, 255, 0.95);
     position: relative;
     z-index: 25;
+    transition: color 0.3s ease;
 }
 
 .timeout-notice {
@@ -494,9 +1177,225 @@ button.action-btn {
 .left-gif { left: 3%; top: 50%; transform: translateY(-50%) rotate(-5deg); }
 .right-gif { right: 3%; top: 50%; transform: translateY(-50%) rotate(5deg); animation-delay: 0.8s; }
 
+body.theme-christmas .left-gif { left: 175px; }
+body.theme-christmas .right-gif { right: 175px; }
+
 @keyframes cuteGifFloat {
     0%, 100% { margin-top: 0; }
     50% { margin-top: -14px; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====================================================
+   MAŁE KAFELKI WYBORU MOTYWU Z GRAFIKĄ NA DOLE
+==================================================== */
+.theme-switcher-section {
+    position: relative;
+    z-index: 12;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+    width: 100%;
+    max-width: 480px;
+}
+
+.theme-switcher-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.theme-tiles-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.mini-theme-tile {
+    width: 145px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 9px 11px;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.mini-theme-tile:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.mini-theme-tile.active-theme {
+    border: 2px solid #ffffff;
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.mini-theme-artwork {
+    width: 100%;
+    height: 48px;
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.mini-theme-artwork.original-art {
+    background: linear-gradient(135deg, #312e81, #6366f1, #a855f7);
+}
+
+.mini-theme-artwork.christmas-art {
+    background: linear-gradient(135deg, #064e3b, #15803d, #b91c1c);
+}
+
+.mini-theme-artwork svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.mini-theme-label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.santa-test-btn {
+    display: none;
+    margin: 10px auto 0;
+    background: rgba(220, 38, 38, 0.55);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    color: #fef9c3;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.santa-test-btn:hover {
+    transform: scale(1.04);
+    background: rgba(220, 38, 38, 0.75);
+}
+
+body.theme-christmas .santa-test-btn {
+    display: inline-block;
+}
+
+/* ====================================================
+   NADPISANIE KOLORÓW DLA MOTYWU ŚWIĄTECZNEGO
+==================================================== */
+body.theme-christmas {
+    background: linear-gradient(135deg, #052e2b, #064e3b, #7f1d1d, #991b1b);
+}
+
+body.theme-christmas .glow {
+    background: rgba(254, 240, 138, 0.12);
+}
+
+body.theme-christmas .back-to-lobby {
+    border-color: rgba(253, 224, 71, 0.45);
+    color: #fef9c3;
+}
+
+body.theme-christmas .gate-card,
+body.theme-christmas .card,
+body.theme-christmas .photo-tile {
+    border-color: rgba(253, 224, 71, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-christmas .gate-input {
+    color: #7f1d1d;
+    border-color: rgba(253, 224, 71, 0.65);
+}
+
+body.theme-christmas .gate-input:focus {
+    border-color: #fde047;
+}
+
+body.theme-christmas .gate-btn,
+body.theme-christmas .yes,
+body.theme-christmas .chibi-toggle-btn {
+    background: linear-gradient(135deg, #dc2626, #15803d);
+    color: #fefce8;
+}
+
+body.theme-christmas .no {
+    color: #991b1b;
+}
+
+body.theme-christmas .timeout-notice {
+    color: #fef08a;
+}
+
+body.theme-christmas .mini-theme-tile {
+    border-color: rgba(253, 224, 71, 0.32);
+}
+
+body.theme-christmas .mini-theme-tile.active-theme {
+    border-color: #fde047;
+    box-shadow: 0 0 20px rgba(253, 224, 71, 0.35);
+}
+
+body.theme-christmas .idle-pet-bubble {
+    color: #991b1b;
+}
+
+.snowflakes-layer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+body.theme-christmas .snowflakes-layer {
+    display: block;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: rgba(255, 255, 255, 0.88);
+    pointer-events: none;
+    animation: snowfall linear forwards;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateY(50vh) translateX(18px) rotate(180deg);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translateY(105vh) translateX(-14px) rotate(360deg);
+        opacity: 0.2;
+    }
 }
 
 /* Widget bezczynności (zwierzątko w prawym dolnym rogu) */
@@ -537,6 +1436,57 @@ button.action-btn {
 /* ====================================================
    6. RESPONSYWNOŚĆ (TELEFONY I TABLETY)
 ==================================================== */
+@media (max-width: 1480px) {
+    .lyrics-panel {
+        right: 170px;
+        width: 230px;
+        height: 320px;
+    }
+}
+
+@media (max-width: 1240px) {
+    .christmas-side-art {
+        display: none;
+    }
+    .lyrics-panel,
+    body.gallery-open .lyrics-panel,
+    body.question-answered .lyrics-panel {
+        right: 20px;
+        width: 255px;
+    }
+    body.theme-christmas .left-gif { left: 3%; }
+    body.theme-christmas .right-gif { right: 3%; }
+}
+
+@media (max-width: 900px) {
+    .santa-flyby {
+        width: 680px;
+        height: 235px;
+    }
+    .sleigh-rider-mask,
+    .sleigh-rider-photo {
+        width: 124px;
+        height: 136px;
+    }
+    .sleigh-rider-mask {
+        left: 128px;
+        top: 2px;
+    }
+    .lyrics-panel,
+    body.gallery-open .lyrics-panel,
+    body.question-answered .lyrics-panel {
+        top: 16px;
+        right: 16px;
+        transform: translateY(0) translateX(30px) scale(0.95);
+        height: 230px;
+    }
+    .lyrics-panel.open,
+    body.gallery-open .lyrics-panel.open,
+    body.question-answered .lyrics-panel.open {
+        transform: translateY(0) translateX(0) scale(1);
+    }
+}
+
 @media (max-width: 768px) {
     body { align-items: flex-start; }
     .gallery-container { padding-top: 40px; }
@@ -568,6 +1518,139 @@ button.action-btn {
 <div class="glow"></div>
 <div class="glow"></div>
 <div class="glow"></div>
+<div class="snowflakes-layer" id="snowflakesLayer"></div>
+<div class="magic-trail-layer" id="magicTrailLayer"></div>
+
+<!-- ŚWIĄTECZNE GRAFIKI BOCZNE I LAMPKI -->
+<div class="christmas-decor" aria-hidden="true">
+    <div class="christmas-lights-bar">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Lewa grafika: choinka z gwiazdą i bombkami -->
+    <svg class="christmas-side-art left" viewBox="0 0 160 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,14 86,28 101,28 89,37 94,51 80,42 66,51 71,37 59,28 74,28" fill="#fde047"/>
+        <polygon points="80,48 34,118 126,118" fill="#15803d"/>
+        <polygon points="80,92 24,174 136,174" fill="#166534"/>
+        <polygon points="80,142 16,236 144,236" fill="#14532d"/>
+        <rect x="67" y="236" width="26" height="36" rx="4" fill="#78350f"/>
+        <circle cx="62" cy="102" r="7" fill="#ef4444"/>
+        <circle cx="98" cy="108" r="7" fill="#38bdf8"/>
+        <circle cx="52" cy="158" r="8" fill="#fde047"/>
+        <circle cx="104" cy="152" r="8" fill="#f43f5e"/>
+        <circle cx="78" cy="196" r="8" fill="#38bdf8"/>
+        <circle cx="44" cy="218" r="8" fill="#ef4444"/>
+        <circle cx="114" cy="214" r="8" fill="#fde047"/>
+        <ellipse cx="80" cy="276" rx="54" ry="10" fill="rgba(255,255,255,0.35)"/>
+    </svg>
+
+    <!-- Prawa grafika: bałwanek i prezent (kliknij 3x w prezent) -->
+    <svg class="christmas-side-art right" viewBox="0 0 160 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="76" r="24" fill="#f8fafc"/>
+        <circle cx="80" cy="124" r="34" fill="#f8fafc"/>
+        <rect x="60" y="50" width="40" height="8" rx="4" fill="#dc2626"/>
+        <path d="M64 50L80 32L96 50H64Z" fill="#dc2626"/>
+        <circle cx="80" cy="30" r="5" fill="#ffffff"/>
+        <circle cx="71" cy="72" r="3" fill="#0f172a"/>
+        <circle cx="89" cy="72" r="3" fill="#0f172a"/>
+        <polygon points="80,77 95,81 80,84" fill="#f97316"/>
+        <path d="M56 112L30 96M104 112L130 96" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+
+        <g id="secretGiftBox" class="secret-gift-trigger" onclick="handleSecretGiftClick()">
+            <rect x="35" y="160" width="90" height="90" fill="transparent"/>
+            <rect x="40" y="176" width="80" height="68" rx="10" fill="#dc2626"/>
+            <rect x="35" y="168" width="90" height="16" rx="5" fill="#ef4444"/>
+            <rect x="74" y="168" width="12" height="76" fill="#fde047"/>
+            <path d="M80 168C66 152 52 154 56 164C60 171 74 168 80 168Z" fill="#fde047"/>
+            <path d="M80 168C94 152 108 154 104 164C100 171 86 168 80 168Z" fill="#fde047"/>
+        </g>
+
+        <ellipse cx="80" cy="252" rx="56" ry="10" fill="rgba(255,255,255,0.35)"/>
+    </svg>
+</div>
+
+<!-- PANEL Z TEKSTEM PIOSENKI (KARAOKE) -->
+<div class="lyrics-panel" id="lyricsPanel">
+    <div class="lyrics-header">
+        <div class="lyrics-title">🎤 Tekst piosenki</div>
+        <button type="button" class="lyrics-close-btn" title="Ukryj tekst" onclick="toggleLyricsPanel(false)">✕</button>
+    </div>
+    <div class="lyrics-manual-row">
+        <input type="text" class="lyrics-manual-input" id="lyricsManualInput" placeholder="Popraw tytuł do tekstu..." onkeydown="if(event.key==='Enter') manualFetchLyrics()">
+        <button type="button" class="lyrics-manual-btn" title="Szukaj tekstu" onclick="manualFetchLyrics()">🔍</button>
+    </div>
+    <div class="lyrics-scroll-box" id="lyricsScrollBox">
+        <div class="lyrics-info-msg">Wybierz piosenkę, aby zobaczyć tekst na żywo ✨</div>
+    </div>
+</div>
+
+<!-- UKRYTY ODTWARZACZ YOUTUBE PO 3 KLIKNIĘCIACH PREZENTU -->
+<div class="yt-music-modal" id="ytMusicModal">
+    <div class="yt-modal-header">
+        <div class="yt-modal-title">🎁 Sekretna Szafa Grająca YT</div>
+        <div class="yt-header-btns">
+            <button type="button" class="yt-icon-btn" title="Zwiń / Rozwiń" onclick="toggleMinimizeMusicModal()">_</button>
+            <button type="button" class="yt-icon-btn" title="Zamknij" onclick="closeMusicModal()">✕</button>
+        </div>
+    </div>
+    <div class="yt-modal-body">
+        <div class="yt-search-row">
+            <input type="text" class="yt-search-input" id="ytSearchInput" placeholder="Wpisz tytuł piosenki lub link YT..." onkeydown="if(event.key==='Enter') searchAndPlayYouTube()">
+            <button type="button" class="yt-search-btn" onclick="searchAndPlayYouTube()">Graj</button>
+        </div>
+
+        <div class="yt-video-wrapper">
+            <div id="ytPlayerFrame"></div>
+        </div>
+
+        <div class="yt-now-playing">
+            <div class="yt-track-title" id="ytCurrentTrack">Brak wybranego utworu</div>
+            <div class="yt-controls">
+                <button type="button" class="yt-ctrl-btn" onclick="toggleYouTubePlayback()">⏯ Pauza / Graj</button>
+                <button type="button" class="yt-ctrl-btn" onclick="stopYouTubePlayback()">⏹ Stop</button>
+                <button type="button" class="yt-ctrl-btn lyrics-active" id="ytLyricsToggleBtn" onclick="toggleLyricsPanel()">🎤 Tekst</button>
+                <a class="yt-ctrl-btn" id="ytExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener">↗ YT</a>
+            </div>
+        </div>
+        <div class="yt-results-list" id="ytResultsList"></div>
+        <div class="yt-status-msg" id="ytStatusMsg">Wpisz tytuł piosenki lub wklej link z YouTube.</div>
+    </div>
+</div>
+
+<!-- PRZELATUJĄCA OSOBA JAKO MIKOŁAJ W POWIĘKSZONYCH (2x) SANIACH -->
+<div class="santa-flyby" id="santaFlyby" aria-hidden="true">
+    <div class="santa-flyby-inner">
+        <div class="sleigh-magic-aura"></div>
+        <svg class="sleigh-back-svg" viewBox="0 0 1080 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="384" y1="236" x2="688" y2="206" stroke="#fde047" stroke-width="6" stroke-dasharray="12 8"/>
+            <path d="M88 276H384C410 276 428 260 428 236" stroke="#fde047" stroke-width="11" stroke-linecap="round"/>
+            <path d="M112 192H368L336 276H140L112 192Z" fill="#991b1b"/>
+            <path d="M136 178L158 124H208L230 178H136Z" fill="#15803d"/>
+            <rect x="178" y="124" width="14" height="54" fill="#fde047"/>
+            <ellipse cx="740" cy="214" rx="62" ry="36" fill="#92400e"/>
+            <circle cx="804" cy="182" r="27" fill="#92400e"/>
+            <circle cx="828" cy="188" r="10" fill="#ef4444"/>
+            <path d="M796 158L784 124M810 158L820 120" stroke="#fef08a" stroke-width="8" stroke-linecap="round"/>
+            <path d="M698 246L680 290M770 246L788 290" stroke="#78350f" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="456" cy="124" r="8" fill="#fde047"/>
+            <circle cx="544" cy="98" r="10" fill="#ffffff"/>
+            <circle cx="632" cy="130" r="7" fill="#fde047"/>
+        </svg>
+
+        <div class="sleigh-rider-mask">
+            <img class="sleigh-rider-photo" id="sleighRiderPhoto" src="mikolaj_postac.png" alt="Mikołaj w saniach">
+        </div>
+
+        <svg class="sleigh-front-svg" viewBox="0 0 1080 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M118 204H364L334 276H144L118 204Z" fill="#dc2626"/>
+            <rect x="98" y="178" width="284" height="22" rx="11" fill="#ef4444"/>
+            <path d="M88 276H384C410 276 428 260 428 236" stroke="#fde047" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+    </div>
+</div>
 
 <div class="idle-pet-container" id="idlePetContainer">
     <div class="idle-pet-bubble">Hej... jesteś tam jeszcze? Tęsknię! 🥺🐾</div>
@@ -643,7 +1726,7 @@ button.action-btn {
         </div>
     </div>
 
-    <button class="chibi-toggle-btn" onclick="toggleChibiMode()">Przełącz na tryb: Chibi ✨</button>
+    <button class="chibi-toggle-btn" id="chibiToggleBtn" onclick="toggleChibiMode()">Przełącz na tryb: Chibi ✨</button>
 </div>
 
 <div class="romantic-gifs" id="romanticGifs">
@@ -667,11 +1750,654 @@ button.action-btn {
     <div class="result" id="result"></div>
 </div>
 
-<script>
-/* ====================================================
-   LOGIKA JAVASCRIPT
-==================================================== */
+<!-- MAŁE KAFELKI WYBORU MOTYWU Z GRAFIKĄ NA DOLE -->
+<div class="theme-switcher-section">
+    <div class="theme-switcher-title">Motyw strony</div>
+    <div class="theme-tiles-grid">
+        <div class="mini-theme-tile active-theme" id="themeOriginalTile" onclick="setSiteTheme('original')">
+            <div class="mini-theme-artwork original-art">
+                <svg viewBox="0 0 140 54" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="28" cy="27" r="14" fill="rgba(255,255,255,0.22)"/>
+                    <circle cx="106" cy="22" r="18" fill="rgba(168,85,247,0.35)"/>
+                    <path d="M70 15L73 24L82 27L73 30L70 39L67 30L58 27L67 24L70 15Z" fill="#e9d5ff"/>
+                    <circle cx="38" cy="14" r="2.2" fill="#ffffff"/>
+                    <circle cx="118" cy="39" r="2.5" fill="#93c5fd"/>
+                </svg>
+            </div>
+            <span class="mini-theme-label">Oryginalny</span>
+        </div>
 
+        <div class="mini-theme-tile" id="themeChristmasTile" onclick="setSiteTheme('christmas')">
+            <div class="mini-theme-artwork christmas-art">
+                <svg viewBox="0 0 140 54" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="34,9 18,35 50,35" fill="#22c55e"/>
+                    <polygon points="34,20 14,46 54,46" fill="#16a34a"/>
+                    <polygon points="34,5 36,9 40,9 37,11 38,15 34,12 30,15 31,11 28,9 32,9" fill="#fde047"/>
+                    <rect x="84" y="23" width="28" height="23" rx="4" fill="#ef4444"/>
+                    <rect x="82" y="20" width="32" height="6" rx="2" fill="#f87171"/>
+                    <rect x="95" y="20" width="6" height="26" fill="#fde047"/>
+                    <circle cx="66" cy="16" r="2.5" fill="#ffffff"/>
+                    <circle cx="122" cy="15" r="2" fill="#fde047"/>
+                </svg>
+            </div>
+            <span class="mini-theme-label">Świąteczny</span>
+        </div>
+    </div>
+    <button class="santa-test-btn" id="santaTestBtn" type="button" onclick="launchSantaFlyby()">🎅 Puść sanki teraz</button>
+</div>
+
+<script>
+// ====================================================
+// KONFIGURACJA ODTWARZACZA YOUTUBE I KARAOKE (LRCLIB)
+// ====================================================
+const YOUTUBE_API_KEY = "TUTAJ_WKLEJ_SWÓJ_KLUCZ_API";
+
+let ytPlayer = null;
+let ytPlayerReady = false;
+let pendingVideoToPlay = null;
+let currentSearchResults = [];
+let currentResultIndex = 0;
+let giftClickCount = 0;
+let giftClickResetTimer = null;
+
+let syncedLyricsLines = [];
+let lyricsSyncInterval = null;
+let lastActiveLyricIdx = -1;
+let isLyricsAutoEnabled = true;
+
+function createYouTubePlayer() {
+    if (ytPlayer || typeof YT === "undefined" || !YT.Player) return;
+    ytPlayer = new YT.Player("ytPlayerFrame", {
+        height: "155",
+        width: "100%",
+        host: "https://www.youtube-nocookie.com",
+        playerVars: {
+            autoplay: 1,
+            controls: 1,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            iv_load_policy: 3,
+            fs: 0
+        },
+        events: {
+            onReady: function () {
+                ytPlayerReady = true;
+                if (pendingVideoToPlay) {
+                    playYouTubeVideoById(pendingVideoToPlay.id, pendingVideoToPlay.title, pendingVideoToPlay.index);
+                    pendingVideoToPlay = null;
+                }
+            },
+            onStateChange: function (event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    setYtStatus("Odtwarzanie...");
+                    // Zatrzymaj muzykę w tle strony, jeśli uruchomiono utwór z YouTube
+                    const bgMusic = document.getElementById("backgroundMusic");
+                    const galMusic = document.getElementById("galleryMusic");
+                    if (bgMusic && !bgMusic.paused) bgMusic.pause();
+                    if (galMusic && !galMusic.paused) galMusic.pause();
+                    startLyricsSyncLoop();
+                } else if (event.data === YT.PlayerState.BUFFERING) {
+                    setYtStatus("Buforowanie...");
+                } else {
+                    stopLyricsSyncLoop();
+                }
+            },
+            onError: function () {
+                if (currentSearchResults.length > 0 && currentResultIndex + 1 < currentSearchResults.length) {
+                    currentResultIndex++;
+                    const nextItem = currentSearchResults[currentResultIndex];
+                    setYtStatus(`Wersja zablokowana, przełączam na kolejną (${currentResultIndex + 1}/${currentSearchResults.length})...`);
+                    playYouTubeVideoById(nextItem.id.videoId, nextItem.snippet.title, currentResultIndex);
+                } else {
+                    setYtStatus("Ten film ma blokadę poza YouTube (kliknij 'YT').");
+                }
+            }
+        }
+    });
+}
+
+function onYouTubeIframeAPIReady() {
+    createYouTubePlayer();
+}
+
+function handleSecretGiftClick() {
+    const giftEl = document.getElementById("secretGiftBox");
+    if (giftEl) {
+        giftEl.classList.remove("gift-wiggle");
+        void giftEl.offsetWidth;
+        giftEl.classList.add("gift-wiggle");
+    }
+
+    giftClickCount++;
+    clearTimeout(giftClickResetTimer);
+    giftClickResetTimer = setTimeout(() => {
+        giftClickCount = 0;
+    }, 2500);
+
+    if (giftClickCount >= 3) {
+        giftClickCount = 0;
+        openMusicModal();
+    }
+}
+
+function openMusicModal() {
+    createYouTubePlayer();
+    const modal = document.getElementById("ytMusicModal");
+    if (!modal) return;
+    modal.classList.add("open");
+    modal.classList.remove("minimized");
+    if (isLyricsAutoEnabled) {
+        toggleLyricsPanel(true);
+    }
+    const input = document.getElementById("ytSearchInput");
+    if (input) setTimeout(() => input.focus(), 150);
+}
+
+function closeMusicModal() {
+    const modal = document.getElementById("ytMusicModal");
+    if (modal) modal.classList.remove("open");
+    toggleLyricsPanel(false);
+    stopYouTubePlayback();
+}
+
+function toggleMinimizeMusicModal() {
+    const modal = document.getElementById("ytMusicModal");
+    if (modal) modal.classList.toggle("minimized");
+}
+
+function toggleLyricsPanel(forceState) {
+    const panel = document.getElementById("lyricsPanel");
+    const btn = document.getElementById("ytLyricsToggleBtn");
+    if (!panel) return;
+
+    const shouldOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("open");
+    if (shouldOpen) {
+        panel.classList.add("open");
+        isLyricsAutoEnabled = true;
+        if (btn) btn.classList.add("lyrics-active");
+    } else {
+        panel.classList.remove("open");
+        if (typeof forceState !== "boolean") {
+            isLyricsAutoEnabled = false;
+        }
+        if (btn) btn.classList.remove("lyrics-active");
+    }
+}
+
+function setYtStatus(msg) {
+    const el = document.getElementById("ytStatusMsg");
+    if (el) el.innerText = msg;
+}
+
+function extractYouTubeVideoId(text) {
+    const regex = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = text.match(regex);
+    return match ? match[1] : null;
+}
+
+function highlightActiveResult(index) {
+    const items = document.querySelectorAll(".yt-result-item");
+    items.forEach((el, idx) => {
+        if (idx === index) el.classList.add("active-song");
+        else el.classList.remove("active-song");
+    });
+}
+
+function cleanSongTitleForLyrics(rawTitle) {
+    const txt = document.createElement("textarea");
+    txt.innerHTML = rawTitle;
+    let cleaned = txt.value;
+
+    cleaned = cleaned.replace(/\([^)]*(official|video|audio|lyrics|lyric|hd|4k|visualizer|live|remix|cover|prod|feat|ft)[^)]*\)/gi, "");
+    cleaned = cleaned.replace(/\[[^\]]*(official|video|audio|lyrics|lyric|hd|4k|visualizer|live|remix|cover|prod|feat|ft)[^\]]*\]/gi, "");
+    cleaned = cleaned.replace(/\|.*$/, "");
+    cleaned = cleaned.replace(/\/\/.*$/, "");
+    cleaned = cleaned.replace(/feat\..*$/i, "");
+    cleaned = cleaned.replace(/ft\..*$/i, "");
+    cleaned = cleaned.replace(/\s+/g, " ").trim();
+    return cleaned;
+}
+
+function parseLrcText(lrcString) {
+    const lines = lrcString.split("\n");
+    const result = [];
+    const timeRegex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/;
+
+    for (const line of lines) {
+        const match = line.match(timeRegex);
+        if (match) {
+            const minutes = parseInt(match[1], 10);
+            const seconds = parseInt(match[2], 10);
+            const msPart = match[3] ? match[3].padEnd(3, "0") : "0";
+            const milliseconds = parseInt(msPart, 10);
+            const timeInSec = minutes * 60 + seconds + milliseconds / 1000;
+            const text = line.replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g, "").trim();
+            if (text) {
+                result.push({ time: timeInSec, text: text });
+            }
+        }
+    }
+    return result.sort((a, b) => a.time - b.time);
+}
+
+async function fetchLyricsForSong(rawSongTitle) {
+    const scrollBox = document.getElementById("lyricsScrollBox");
+    const manualInput = document.getElementById("lyricsManualInput");
+    if (!scrollBox) return;
+
+    stopLyricsSyncLoop();
+    syncedLyricsLines = [];
+    lastActiveLyricIdx = -1;
+
+    const cleanQuery = cleanSongTitleForLyrics(rawSongTitle);
+    if (manualInput) manualInput.value = cleanQuery;
+
+    scrollBox.innerHTML = `<div class="lyrics-info-msg">Szukam tekstu dla:<br><b>${cleanQuery}</b>...</div>`;
+
+    try {
+        const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(cleanQuery)}`);
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+            scrollBox.innerHTML = `<div class="lyrics-info-msg">Nie znaleziono tekstu dla tego tytułu.<br>Wpisz sam tytuł piosenki w polu wyżej i kliknij 🔍.</div>`;
+            return;
+        }
+
+        const bestMatch = data.find(item => item.syncedLyrics) || data.find(item => item.plainLyrics);
+
+        if (!bestMatch) {
+            scrollBox.innerHTML = `<div class="lyrics-info-msg">Brak dostępnego tekstu dla tego utworu.</div>`;
+            return;
+        }
+
+        if (bestMatch.syncedLyrics) {
+            syncedLyricsLines = parseLrcText(bestMatch.syncedLyrics);
+            scrollBox.innerHTML = "";
+
+            syncedLyricsLines.forEach((lineObj, index) => {
+                const div = document.createElement("div");
+                div.className = "lyric-line";
+                div.id = `lyric-line-${index}`;
+                div.innerText = lineObj.text;
+                div.title = "Kliknij, aby przewinąć piosenkę do tego momentu";
+                div.onclick = () => {
+                    if (ytPlayerReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+                        ytPlayer.seekTo(lineObj.time, true);
+                    }
+                };
+                scrollBox.appendChild(div);
+            });
+
+            startLyricsSyncLoop();
+        } else if (bestMatch.plainLyrics) {
+            scrollBox.innerHTML = "";
+            bestMatch.plainLyrics.split("\n").forEach(lineText => {
+                const div = document.createElement("div");
+                div.className = "lyric-line plain-text";
+                div.innerText = lineText.trim() || "♪";
+                scrollBox.appendChild(div);
+            });
+        }
+    } catch (err) {
+        scrollBox.innerHTML = `<div class="lyrics-info-msg">Nie udało się pobrać tekstu piosenki.</div>`;
+    }
+}
+
+function manualFetchLyrics() {
+    const manualInput = document.getElementById("lyricsManualInput");
+    if (!manualInput) return;
+    const val = manualInput.value.trim();
+    if (val) {
+        fetchLyricsForSong(val);
+    }
+}
+
+function startLyricsSyncLoop() {
+    stopLyricsSyncLoop();
+    if (syncedLyricsLines.length === 0) return;
+
+    lyricsSyncInterval = setInterval(() => {
+        if (!ytPlayerReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+        const currentTime = ytPlayer.getCurrentTime();
+
+        let activeIdx = -1;
+        for (let i = 0; i < syncedLyricsLines.length; i++) {
+            if (currentTime >= syncedLyricsLines[i].time - 0.25) {
+                activeIdx = i;
+            } else {
+                break;
+            }
+        }
+
+        if (activeIdx !== -1 && activeIdx !== lastActiveLyricIdx) {
+            if (lastActiveLyricIdx !== -1) {
+                const prevEl = document.getElementById(`lyric-line-${lastActiveLyricIdx}`);
+                if (prevEl) prevEl.classList.remove("active");
+            }
+            const currEl = document.getElementById(`lyric-line-${activeIdx}`);
+            const scrollBox = document.getElementById("lyricsScrollBox");
+            if (currEl && scrollBox) {
+                currEl.classList.add("active");
+                const targetScroll = currEl.offsetTop - scrollBox.offsetTop - (scrollBox.clientHeight / 2) + (currEl.clientHeight / 2);
+                scrollBox.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
+            }
+            lastActiveLyricIdx = activeIdx;
+        }
+    }, 200);
+}
+
+function stopLyricsSyncLoop() {
+    clearInterval(lyricsSyncInterval);
+    lyricsSyncInterval = null;
+}
+
+function playYouTubeVideoById(videoId, titleText, index = 0) {
+    createYouTubePlayer();
+    currentResultIndex = index;
+    highlightActiveResult(index);
+
+    const trackEl = document.getElementById("ytCurrentTrack");
+    if (trackEl) trackEl.innerText = "🎵 " + (titleText || "Odtwarzanie z YouTube...");
+
+    const extLink = document.getElementById("ytExternalLink");
+    if (extLink) extLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+
+    if (isLyricsAutoEnabled) {
+        toggleLyricsPanel(true);
+    }
+    if (titleText && titleText !== "Utwór z linku YouTube") {
+        fetchLyricsForSong(titleText);
+    }
+
+    if (!ytPlayerReady || !ytPlayer) {
+        pendingVideoToPlay = { id: videoId, title: titleText, index: index };
+        setYtStatus("Ładowanie odtwarzacza YouTube...");
+        return;
+    }
+
+    ytPlayer.loadVideoById(videoId);
+    ytPlayer.unMute();
+    ytPlayer.setVolume(100);
+    ytPlayer.playVideo();
+}
+
+function toggleYouTubePlayback() {
+    if (!ytPlayerReady || !ytPlayer) return;
+    const state = ytPlayer.getPlayerState();
+    if (state === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+        setYtStatus("Wstrzymano.");
+    } else {
+        ytPlayer.playVideo();
+        setYtStatus("Odtwarzanie...");
+    }
+}
+
+function stopYouTubePlayback() {
+    stopLyricsSyncLoop();
+    if (!ytPlayerReady || !ytPlayer) return;
+    ytPlayer.stopVideo();
+    const trackEl = document.getElementById("ytCurrentTrack");
+    if (trackEl) trackEl.innerText = "Zatrzymano";
+    setYtStatus("");
+}
+
+async function searchAndPlayYouTube() {
+    const input = document.getElementById("ytSearchInput");
+    const resultsContainer = document.getElementById("ytResultsList");
+    if (!input) return;
+
+    const query = input.value.trim();
+    if (!query) return;
+
+    currentSearchResults = [];
+    currentResultIndex = 0;
+
+    const directId = extractYouTubeVideoId(query);
+    if (directId) {
+        if (resultsContainer) resultsContainer.innerHTML = "";
+        playYouTubeVideoById(directId, "Utwór z linku YouTube", 0);
+        return;
+    }
+
+    if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === "TUTAJ_WKLEJ_SWÓJ_KLUCZ_API") {
+        setYtStatus("Brak klucza YOUTUBE_API_KEY w kodzie – wklej link z YouTube albo uzupełnij klucz API.");
+        return;
+    }
+
+    setYtStatus("Szukam utworu na YouTube...");
+    if (resultsContainer) resultsContainer.innerHTML = "";
+
+    try {
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q=${encodeURIComponent(query)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!response.ok || !data.items || data.items.length === 0) {
+            setYtStatus("Nie znaleziono utworów lub przekroczono limit klucza API.");
+            return;
+        }
+
+        currentSearchResults = data.items;
+
+        currentSearchResults.forEach((item, idx) => {
+            const videoId = item.id.videoId;
+            const title = item.snippet.title;
+            const thumb = item.snippet.thumbnails?.default?.url || "";
+
+            const row = document.createElement("div");
+            row.className = "yt-result-item";
+            row.onclick = () => playYouTubeVideoById(videoId, title, idx);
+
+            row.innerHTML = `
+                <img class="yt-result-thumb" src="${thumb}" alt="">
+                <div class="yt-result-name">${title}</div>
+            `;
+            resultsContainer.appendChild(row);
+        });
+
+        const firstItem = currentSearchResults[0];
+        playYouTubeVideoById(firstItem.id.videoId, firstItem.snippet.title, 0);
+    } catch (err) {
+        setYtStatus("Błąd połączenia z YouTube API.");
+    }
+}
+
+// ====================================================
+// SANKI, MAGIA, ŚNIEG I MOTYWY
+// ====================================================
+const SLEIGH_RIDER_IMAGE = "mikolaj_postac.png";
+
+let snowInterval = null;
+let santaInterval = null;
+let santaHideTimeout = null;
+let magicTrailInterval = null;
+let nextFlyFromRight = true;
+
+function initSleighRiderPhoto() {
+    const img = document.getElementById("sleighRiderPhoto");
+    if (!img) return;
+    img.src = SLEIGH_RIDER_IMAGE;
+    img.onerror = function () {
+        this.onerror = null;
+        this.src = "data:image/svg+xml," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'>" +
+            "<path d='M16 24L32 8L48 24Z' fill='#dc2626'/>" +
+            "<rect x='15' y='21' width='34' height='6' rx='3' fill='#ffffff'/>" +
+            "<circle cx='32' cy='37' r='11' fill='#fecaca'/>" +
+            "<path d='M16 70c2-13 9-19 16-19s14 6 16 19' fill='#dc2626'/>" +
+            "<circle cx='28' cy='36' r='2' fill='#1e293b'/><circle cx='36' cy='36' r='2' fill='#1e293b'/>" +
+            "</svg>"
+        );
+    };
+}
+
+function spawnMagicParticle() {
+    const santaEl = document.getElementById("santaFlyby");
+    const layer = document.getElementById("magicTrailLayer");
+    if (!santaEl || !layer) return;
+
+    const isLtr = santaEl.classList.contains("flying-ltr");
+    const isRtl = santaEl.classList.contains("flying-rtl");
+    if (!isLtr && !isRtl) return;
+
+    const rect = santaEl.getBoundingClientRect();
+    if (rect.width === 0) return;
+
+    const spawnX = isLtr
+        ? rect.left + rect.width * 0.14 + (Math.random() * 65 - 20)
+        : rect.right - rect.width * 0.14 + (Math.random() * 65 - 45);
+    const spawnY = rect.top + rect.height * 0.62 + (Math.random() * 55 - 25);
+
+    if (spawnX < -40 || spawnX > window.innerWidth + 40) return;
+
+    const colors = ["#fde047", "#fef08a", "#ffffff", "#e879f9", "#38bdf8", "#f472b6"];
+    const glyphs = ["✦", "✧", "⋆", "✨", "✵"];
+    const isStar = Math.random() > 0.35;
+
+    const particle = document.createElement("div");
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    if (isStar) {
+        particle.className = "magic-particle star";
+        particle.innerText = glyphs[Math.floor(Math.random() * glyphs.length)];
+        particle.style.fontSize = (Math.random() * 14 + 10) + "px";
+        particle.style.color = color;
+    } else {
+        particle.className = "magic-particle orb";
+        const size = (Math.random() * 7 + 4) + "px";
+        particle.style.width = size;
+        particle.style.height = size;
+        particle.style.backgroundColor = color;
+        particle.style.color = color;
+    }
+
+    particle.style.left = spawnX + "px";
+    particle.style.top = spawnY + "px";
+
+    const backwardDrift = isLtr ? -(Math.random() * 70 + 20) : (Math.random() * 70 + 20);
+    const fallDistance = Math.random() * 160 + 110;
+    const duration = Math.random() * 1.1 + 1.2;
+
+    particle.style.setProperty("--drift-x", backwardDrift + "px");
+    particle.style.setProperty("--fall-y", fallDistance + "px");
+    particle.style.setProperty("--fall-duration", duration + "s");
+
+    layer.appendChild(particle);
+    setTimeout(() => {
+        particle.remove();
+    }, duration * 1000);
+}
+
+function startMagicTrail() {
+    stopMagicTrail();
+    magicTrailInterval = setInterval(() => {
+        spawnMagicParticle();
+        spawnMagicParticle();
+        if (Math.random() > 0.4) spawnMagicParticle();
+    }, 45);
+}
+
+function stopMagicTrail() {
+    clearInterval(magicTrailInterval);
+    magicTrailInterval = null;
+}
+
+function launchSantaFlyby() {
+    const santaEl = document.getElementById("santaFlyby");
+    if (!santaEl || !document.body.classList.contains("theme-christmas")) return;
+
+    const flyClass = nextFlyFromRight ? "flying-rtl" : "flying-ltr";
+    nextFlyFromRight = !nextFlyFromRight;
+
+    santaEl.classList.remove("flying-ltr", "flying-rtl");
+    void santaEl.offsetWidth;
+    santaEl.classList.add(flyClass);
+
+    startMagicTrail();
+
+    clearTimeout(santaHideTimeout);
+    santaHideTimeout = setTimeout(() => {
+        santaEl.classList.remove("flying-ltr", "flying-rtl");
+        stopMagicTrail();
+    }, 10100);
+}
+
+function startSantaScheduler() {
+    stopSantaScheduler();
+    santaInterval = setInterval(launchSantaFlyby, 60 * 1000);
+}
+
+function stopSantaScheduler() {
+    clearInterval(santaInterval);
+    clearTimeout(santaHideTimeout);
+    stopMagicTrail();
+    santaInterval = null;
+    santaHideTimeout = null;
+    const santaEl = document.getElementById("santaFlyby");
+    if (santaEl) santaEl.classList.remove("flying-ltr", "flying-rtl");
+    const layer = document.getElementById("magicTrailLayer");
+    if (layer) layer.innerHTML = "";
+}
+
+function setSiteTheme(themeName) {
+    const body = document.body;
+    const originalTile = document.getElementById("themeOriginalTile");
+    const christmasTile = document.getElementById("themeChristmasTile");
+
+    if (themeName === "christmas") {
+        body.classList.add("theme-christmas");
+        christmasTile.classList.add("active-theme");
+        originalTile.classList.remove("active-theme");
+        startSnowfall();
+        startSantaScheduler();
+    } else {
+        body.classList.remove("theme-christmas");
+        originalTile.classList.add("active-theme");
+        christmasTile.classList.remove("active-theme");
+        stopSnowfall();
+        stopSantaScheduler();
+    }
+
+    localStorage.setItem("sekretneArchiwumTheme", themeName);
+}
+
+function spawnSnowflake() {
+    const layer = document.getElementById("snowflakesLayer");
+    if (!layer || !document.body.classList.contains("theme-christmas")) return;
+
+    const flakes = ["❄", "❅", "❆", "•"];
+    const flake = document.createElement("div");
+    flake.className = "snowflake";
+    flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = (Math.random() * 12 + 12) + "px";
+    const duration = Math.random() * 4 + 5;
+    flake.style.animationDuration = duration + "s";
+
+    layer.appendChild(flake);
+    setTimeout(() => { flake.remove(); }, duration * 1000);
+}
+
+function startSnowfall() {
+    stopSnowfall();
+    for (let i = 0; i < 14; i++) {
+        setTimeout(spawnSnowflake, i * 180);
+    }
+    snowInterval = setInterval(spawnSnowflake, 350);
+}
+
+function stopSnowfall() {
+    clearInterval(snowInterval);
+    snowInterval = null;
+    const layer = document.getElementById("snowflakesLayer");
+    if (layer) layer.innerHTML = "";
+}
+
+// ====================================================
+// LOGIKA BRAMKI, GALERII I KARTY PYTANIA
+// ====================================================
 function returnToLobby() {
     window.location.href = 'sekretne archiwum.html';
 }
@@ -681,7 +2407,7 @@ function checkName() {
     const enteredName = input.value.trim().toLowerCase();
     const wrongBox = document.getElementById("wrongNameBox");
 
-    const validNames = ["magda", "madzia", "magdalena", "madziula", "madziulka", "madzix", "magdalenka","madziuluńka","madziuluś","madziunia","magdzia"];
+    const validNames = ["magda", "madzia", "magdalena", "madziula", "madziulka", "madzix", "magdalenka", "madziuluńka", "madziuluś", "madziunia", "magdzia"];
 
     if (validNames.includes(enteredName)) {
         wrongBox.style.display = "none";
@@ -709,6 +2435,7 @@ function checkDate() {
         setTimeout(() => {
             gateCard.style.display = "none";
             galleryContainer.style.display = "block";
+            document.body.classList.add("gallery-open");
             
             const galleryMusic = document.getElementById("galleryMusic");
             galleryMusic.volume = 0.25;
@@ -731,7 +2458,7 @@ let isChibiMode = false;
 
 function toggleChibiMode() {
     isChibiMode = !isChibiMode;
-    const btn = event.target;
+    const btn = document.getElementById("chibiToggleBtn");
 
     const img1 = document.getElementById("img1");
     const img2 = document.getElementById("img2");
@@ -762,7 +2489,7 @@ function toggleChibiMode() {
         cap3.innerText = "Madziunia Chibi na ognisku💫";
     } else {
         btn.innerHTML = "Przełącz na tryb: Chibi ✨";
-        btn.style.background = "linear-gradient(135deg, #ec4899, #8b5cf6)";
+        btn.style.background = "";
 
         img1.src = "zdjecie1.jpg";
         img2.src = "zdjecie2.jpg";
@@ -858,6 +2585,7 @@ function yesClick() {
     noButton.style.display = "none";
     document.getElementById("buttons").style.height = "0";
     document.getElementById("timeoutNotice").style.display = "none";
+    document.body.classList.add("question-answered");
 
     document.getElementById("question").innerHTML = "Wiedziałem RAWR! 💙💜🥰";
     document.getElementById("description").innerHTML = "To chyba początek czegoś pięknego ❤️";
@@ -878,7 +2606,10 @@ function yesClick() {
 }
 
 function spawnSingleHeart() {
-    const emojis = ["💙", "💜", "💖", "💕", "💘", "✨", "💓"];
+    const isChristmas = document.body.classList.contains("theme-christmas");
+    const emojis = isChristmas
+        ? ["🎄", "❤️", "💖", "✨", "❄️", "🎁", "💕"]
+        : ["💙", "💜", "💖", "💕", "💘", "✨", "💓"];
     const heart = document.createElement("div");
     heart.className = "screen-heart";
     heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
@@ -896,7 +2627,10 @@ function startFullscreenHearts() {
 }
 
 function createConfetti() {
-    const colors = ["#6366f1", "#8b5cf6", "#a855f7", "#ffffff", "#60a5fa"];
+    const isChristmas = document.body.classList.contains("theme-christmas");
+    const colors = isChristmas
+        ? ["#dc2626", "#16a34a", "#fde047", "#ffffff", "#ef4444", "#22c55e"]
+        : ["#6366f1", "#8b5cf6", "#a855f7", "#ffffff", "#60a5fa"];
     for (let i = 0; i < 120; i++) {
         const confetti = document.createElement("div");
         confetti.classList.add("confetti");
@@ -931,6 +2665,14 @@ function triggerAfkMode() {
 ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach(eventType => {
     window.addEventListener(eventType, resetInactivityTimer, { passive: true });
 });
+
+window.addEventListener("DOMContentLoaded", () => {
+    createYouTubePlayer();
+    initSleighRiderPhoto();
+    const savedTheme = localStorage.getItem("sekretneArchiwumTheme") || "original";
+    setSiteTheme(savedTheme);
+});
+
 resetInactivityTimer();
 </script>
 
