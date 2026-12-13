@@ -151,6 +151,165 @@ body.theme-christmas .christmas-decor {
 }
 
 /* ====================================================
+   PANEL TEKSTU PIOSENKI (KARAOKE) POMIĘDZY KAFELKAMI A BAŁWANKIEM
+==================================================== */
+.lyrics-panel {
+    position: fixed;
+    right: 175px;
+    top: 50%;
+    transform: translateY(-50%) translateX(30px) scale(0.95);
+    width: 270px;
+    height: 360px;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(253, 224, 71, 0.42);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(253, 224, 71, 0.14);
+    padding: 14px;
+    color: #ffffff;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.lyrics-panel.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.lyrics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lyrics-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #fef08a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lyrics-close-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lyrics-close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.lyrics-manual-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.lyrics-manual-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    padding: 5px 8px;
+    color: #ffffff;
+    font-size: 11px;
+    outline: none;
+}
+
+.lyrics-manual-input:focus {
+    border-color: #fde047;
+}
+
+.lyrics-manual-btn {
+    background: rgba(253, 224, 71, 0.22);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    color: #fef9c3;
+    border-radius: 9px;
+    padding: 0 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.lyrics-manual-btn:hover {
+    background: rgba(253, 224, 71, 0.35);
+}
+
+.lyrics-scroll-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 6px;
+    text-align: center;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(253, 224, 71, 0.4) transparent;
+}
+
+.lyrics-scroll-box::-webkit-scrollbar {
+    width: 4px;
+}
+
+.lyrics-scroll-box::-webkit-scrollbar-thumb {
+    background: rgba(253, 224, 71, 0.4);
+    border-radius: 4px;
+}
+
+.lyric-line {
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.48);
+    padding: 5px 4px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.lyric-line:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.lyric-line.active {
+    color: #fef08a;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(253, 224, 71, 0.7);
+    background: rgba(253, 224, 71, 0.12);
+    transform: scale(1.03);
+}
+
+.lyric-line.plain-text {
+    color: rgba(255, 255, 255, 0.88);
+    cursor: default;
+    padding: 3px 4px;
+}
+
+.lyrics-info-msg {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 40px;
+    line-height: 1.4;
+}
+
+/* ====================================================
    UKRYTE OKIENKO ODTWARZACZA YOUTUBE (Z WIDOCZNYM MINI-EKRANEM)
 ==================================================== */
 .yt-music-modal {
@@ -181,7 +340,6 @@ body.theme-christmas .christmas-decor {
     pointer-events: auto;
 }
 
-/* Przy minimalizacji nie używamy display:none, żeby YouTube nie zatrzymał odtwarzania */
 .yt-music-modal.open.minimized {
     transform: translateY(calc(100% - 52px)) scale(1);
 }
@@ -267,10 +425,9 @@ body.theme-christmas .christmas-decor {
     transform: scale(1.04);
 }
 
-/* Widoczny mini-ekran wymagany przez YouTube API */
 .yt-video-wrapper {
     width: 100%;
-    height: 165px;
+    height: 155px;
     border-radius: 14px;
     overflow: hidden;
     background: #000000;
@@ -326,8 +483,14 @@ body.theme-christmas .christmas-decor {
     background: rgba(255, 255, 255, 0.28);
 }
 
+.yt-ctrl-btn.lyrics-active {
+    background: rgba(253, 224, 71, 0.28);
+    color: #fef08a;
+    border: 1px solid rgba(253, 224, 71, 0.5);
+}
+
 .yt-results-list {
-    max-height: 145px;
+    max-height: 135px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -416,7 +579,6 @@ body.theme-christmas .christmas-decor {
     transform-origin: center center;
 }
 
-/* Magiczna świetlista łuna za płozami sań */
 .sleigh-magic-aura {
     position: absolute;
     left: 10px;
@@ -435,7 +597,6 @@ body.theme-christmas .christmas-decor {
     to { transform: scaleX(1.15) scaleY(1.1); opacity: 1; }
 }
 
-/* Warstwa na spadające cząsteczki magii */
 .magic-trail-layer {
     position: fixed;
     inset: 0;
@@ -1028,9 +1189,21 @@ body.theme-christmas .snowflakes-layer {
     to { opacity: 1; transform: translateY(0); }
 }
 
+@media (max-width: 1480px) {
+    .lyrics-panel {
+        right: 170px;
+        width: 230px;
+        height: 320px;
+    }
+}
+
 @media (max-width: 1240px) {
     .christmas-side-art {
         display: none;
+    }
+    .lyrics-panel {
+        right: 20px;
+        width: 260px;
     }
 }
 
@@ -1047,6 +1220,15 @@ body.theme-christmas .snowflakes-layer {
     .sleigh-rider-mask {
         left: 128px;
         top: 2px;
+    }
+    .lyrics-panel {
+        top: 16px;
+        right: 16px;
+        transform: translateY(0) translateX(30px) scale(0.95);
+        height: 230px;
+    }
+    .lyrics-panel.open {
+        transform: translateY(0) translateX(0) scale(1);
     }
 }
 
@@ -1071,7 +1253,6 @@ body.theme-christmas .snowflakes-layer {
 <div class="glow"></div>
 <div class="glow"></div>
 <div class="snowflakes-layer" id="snowflakesLayer"></div>
-<!-- Warstwa na spadającą magię za saniami -->
 <div class="magic-trail-layer" id="magicTrailLayer"></div>
 
 <!-- ŚWIĄTECZNE GRAFIKI BOCZNE I LAMPKI -->
@@ -1112,7 +1293,6 @@ body.theme-christmas .snowflakes-layer {
         <polygon points="80,77 95,81 80,84" fill="#f97316"/>
         <path d="M56 112L30 96M104 112L130 96" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
 
-        <!-- Klikalny prezent pod bałwanem -->
         <g id="secretGiftBox" class="secret-gift-trigger" onclick="handleSecretGiftClick()">
             <rect x="35" y="160" width="90" height="90" fill="transparent"/>
             <rect x="40" y="176" width="80" height="68" rx="10" fill="#dc2626"/>
@@ -1124,6 +1304,21 @@ body.theme-christmas .snowflakes-layer {
 
         <ellipse cx="80" cy="252" rx="56" ry="10" fill="rgba(255,255,255,0.35)"/>
     </svg>
+</div>
+
+<!-- PANEL Z TEKSTEM PIOSENKI (KARAOKE) POMIĘDZY KAFELKAMI A BAŁWANKIEM -->
+<div class="lyrics-panel" id="lyricsPanel">
+    <div class="lyrics-header">
+        <div class="lyrics-title">🎤 Tekst piosenki</div>
+        <button type="button" class="lyrics-close-btn" title="Ukryj tekst" onclick="toggleLyricsPanel(false)">✕</button>
+    </div>
+    <div class="lyrics-manual-row">
+        <input type="text" class="lyrics-manual-input" id="lyricsManualInput" placeholder="Popraw tytuł do tekstu..." onkeydown="if(event.key==='Enter') manualFetchLyrics()">
+        <button type="button" class="lyrics-manual-btn" title="Szukaj tekstu" onclick="manualFetchLyrics()">🔍</button>
+    </div>
+    <div class="lyrics-scroll-box" id="lyricsScrollBox">
+        <div class="lyrics-info-msg">Wybierz piosenkę, aby zobaczyć tekst na żywo ✨</div>
+    </div>
 </div>
 
 <!-- UKRYTY ODTWARZACZ YOUTUBE PO 3 KLIKNIĘCIACH PREZENTU -->
@@ -1141,7 +1336,6 @@ body.theme-christmas .snowflakes-layer {
             <button type="button" class="yt-search-btn" onclick="searchAndPlayYouTube()">Graj</button>
         </div>
 
-        <!-- Widoczny mini-ekran YouTube (wymagany przez YouTube API) -->
         <div class="yt-video-wrapper">
             <div id="ytPlayerFrame"></div>
         </div>
@@ -1151,7 +1345,8 @@ body.theme-christmas .snowflakes-layer {
             <div class="yt-controls">
                 <button type="button" class="yt-ctrl-btn" onclick="toggleYouTubePlayback()">⏯ Pauza / Graj</button>
                 <button type="button" class="yt-ctrl-btn" onclick="stopYouTubePlayback()">⏹ Stop</button>
-                <a class="yt-ctrl-btn" id="ytExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener">↗ Otwórz w YT</a>
+                <button type="button" class="yt-ctrl-btn lyrics-active" id="ytLyricsToggleBtn" onclick="toggleLyricsPanel()">🎤 Tekst</button>
+                <a class="yt-ctrl-btn" id="ytExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener">↗ YT</a>
             </div>
         </div>
         <div class="yt-results-list" id="ytResultsList"></div>
@@ -1284,7 +1479,7 @@ body.theme-christmas .snowflakes-layer {
 
 <script>
 // ====================================================
-// KONFIGURACJA ODTWARZACZA YOUTUBE
+// KONFIGURACJA ODTWARZACZA YOUTUBE I KARAOKE (LRCLIB)
 // Wklej poniżej swój klucz YouTube Data API v3 z Google Cloud Console:
 // ====================================================
 const YOUTUBE_API_KEY = "AIzaSyAY4W6YtzvmHHvAiw5lhbxz3c0X6dtPcEs";
@@ -1297,9 +1492,15 @@ let currentResultIndex = 0;
 let giftClickCount = 0;
 let giftClickResetTimer = null;
 
+// Zmienne dla tekstu piosenki (karaoke)
+let syncedLyricsLines = [];
+let lyricsSyncInterval = null;
+let lastActiveLyricIdx = -1;
+let isLyricsAutoEnabled = true;
+
 function onYouTubeIframeAPIReady() {
     ytPlayer = new YT.Player("ytPlayerFrame", {
-        height: "165",
+        height: "155",
         width: "100%",
         playerVars: {
             autoplay: 1,
@@ -1319,6 +1520,9 @@ function onYouTubeIframeAPIReady() {
             onStateChange: function (event) {
                 if (event.data === YT.PlayerState.PLAYING) {
                     setYtStatus("Odtwarzanie...");
+                    startLyricsSyncLoop();
+                } else {
+                    stopLyricsSyncLoop();
                 }
             },
             onError: function () {
@@ -1328,7 +1532,7 @@ function onYouTubeIframeAPIReady() {
                     setYtStatus(`Wersja zablokowana, przełączam na kolejną (${currentResultIndex + 1}/${currentSearchResults.length})...`);
                     playYouTubeVideoById(nextItem.id.videoId, nextItem.snippet.title, currentResultIndex);
                 } else {
-                    setYtStatus("Ten film ma blokadę poza YouTube (kliknij 'Otwórz w YT' lub uruchom stronę przez Live Server / hosting).");
+                    setYtStatus("Ten film ma blokadę poza YouTube (kliknij 'YT' lub uruchom stronę przez Live Server).");
                 }
             }
         }
@@ -1360,6 +1564,9 @@ function openMusicModal() {
     if (!modal) return;
     modal.classList.add("open");
     modal.classList.remove("minimized");
+    if (isLyricsAutoEnabled) {
+        toggleLyricsPanel(true);
+    }
     const input = document.getElementById("ytSearchInput");
     if (input) setTimeout(() => input.focus(), 150);
 }
@@ -1367,12 +1574,32 @@ function openMusicModal() {
 function closeMusicModal() {
     const modal = document.getElementById("ytMusicModal");
     if (modal) modal.classList.remove("open");
+    toggleLyricsPanel(false);
     stopYouTubePlayback();
 }
 
 function toggleMinimizeMusicModal() {
     const modal = document.getElementById("ytMusicModal");
     if (modal) modal.classList.toggle("minimized");
+}
+
+function toggleLyricsPanel(forceState) {
+    const panel = document.getElementById("lyricsPanel");
+    const btn = document.getElementById("ytLyricsToggleBtn");
+    if (!panel) return;
+
+    const shouldOpen = typeof forceState === "boolean" ? forceState : !panel.classList.contains("open");
+    if (shouldOpen) {
+        panel.classList.add("open");
+        isLyricsAutoEnabled = true;
+        if (btn) btn.classList.add("lyrics-active");
+    } else {
+        panel.classList.remove("open");
+        if (typeof forceState !== "boolean") {
+            isLyricsAutoEnabled = false;
+        }
+        if (btn) btn.classList.remove("lyrics-active");
+    }
 }
 
 function setYtStatus(msg) {
@@ -1394,6 +1621,159 @@ function highlightActiveResult(index) {
     });
 }
 
+// ====================================================
+// POBIERANIE I SYNCHRONIZACJA TEKSTU (LRCLIB API)
+// ====================================================
+function cleanSongTitleForLyrics(rawTitle) {
+    const txt = document.createElement("textarea");
+    txt.innerHTML = rawTitle;
+    let cleaned = txt.value;
+
+    // Usuń nawiasy typu (Official Video), [Lyrics], (Audio), (4K), itp.
+    cleaned = cleaned.replace(/\([^)]*(official|video|audio|lyrics|lyric|hd|4k|visualizer|live|remix|cover|prod|feat|ft)[^)]*\)/gi, "");
+    cleaned = cleaned.replace(/\[[^\]]*(official|video|audio|lyrics|lyric|hd|4k|visualizer|live|remix|cover|prod|feat|ft)[^\]]*\]/gi, "");
+    cleaned = cleaned.replace(/\|.*$/, "");
+    cleaned = cleaned.replace(/\/\/.*$/, "");
+    cleaned = cleaned.replace(/feat\..*$/i, "");
+    cleaned = cleaned.replace(/ft\..*$/i, "");
+    cleaned = cleaned.replace(/\s+/g, " ").trim();
+    return cleaned;
+}
+
+function parseLrcText(lrcString) {
+    const lines = lrcString.split("\n");
+    const result = [];
+    const timeRegex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/;
+
+    for (const line of lines) {
+        const match = line.match(timeRegex);
+        if (match) {
+            const minutes = parseInt(match[1], 10);
+            const seconds = parseInt(match[2], 10);
+            const msPart = match[3] ? match[3].padEnd(3, "0") : "0";
+            const milliseconds = parseInt(msPart, 10);
+            const timeInSec = minutes * 60 + seconds + milliseconds / 1000;
+            const text = line.replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g, "").trim();
+            if (text) {
+                result.push({ time: timeInSec, text: text });
+            }
+        }
+    }
+    return result.sort((a, b) => a.time - b.time);
+}
+
+async function fetchLyricsForSong(rawSongTitle) {
+    const scrollBox = document.getElementById("lyricsScrollBox");
+    const manualInput = document.getElementById("lyricsManualInput");
+    if (!scrollBox) return;
+
+    stopLyricsSyncLoop();
+    syncedLyricsLines = [];
+    lastActiveLyricIdx = -1;
+
+    const cleanQuery = cleanSongTitleForLyrics(rawSongTitle);
+    if (manualInput) manualInput.value = cleanQuery;
+
+    scrollBox.innerHTML = `<div class="lyrics-info-msg">Szukam tekstu dla:<br><b>${cleanQuery}</b>...</div>`;
+
+    try {
+        const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(cleanQuery)}`);
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+            scrollBox.innerHTML = `<div class="lyrics-info-msg">Nie znaleziono tekstu dla tego tytułu.<br>Wpisz sam tytuł piosenki w polu wyżej i kliknij 🔍.</div>`;
+            return;
+        }
+
+        // Preferuj wynik, który posiada tekst zsynchronizowany (syncedLyrics)
+        const bestMatch = data.find(item => item.syncedLyrics) || data.find(item => item.plainLyrics);
+
+        if (!bestMatch) {
+            scrollBox.innerHTML = `<div class="lyrics-info-msg">Brak dostępnego tekstu dla tego utworu.</div>`;
+            return;
+        }
+
+        if (bestMatch.syncedLyrics) {
+            syncedLyricsLines = parseLrcText(bestMatch.syncedLyrics);
+            scrollBox.innerHTML = "";
+
+            syncedLyricsLines.forEach((lineObj, index) => {
+                const div = document.createElement("div");
+                div.className = "lyric-line";
+                div.id = `lyric-line-${index}`;
+                div.innerText = lineObj.text;
+                div.title = "Kliknij, aby przewinąć piosenkę do tego momentu";
+                div.onclick = () => {
+                    if (ytPlayerReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+                        ytPlayer.seekTo(lineObj.time, true);
+                    }
+                };
+                scrollBox.appendChild(div);
+            });
+
+            startLyricsSyncLoop();
+        } else if (bestMatch.plainLyrics) {
+            scrollBox.innerHTML = "";
+            bestMatch.plainLyrics.split("\n").forEach(lineText => {
+                const div = document.createElement("div");
+                div.className = "lyric-line plain-text";
+                div.innerText = lineText.trim() || "♪";
+                scrollBox.appendChild(div);
+            });
+        }
+    } catch (err) {
+        scrollBox.innerHTML = `<div class="lyrics-info-msg">Nie udało się pobrać tekstu piosenki.</div>`;
+    }
+}
+
+function manualFetchLyrics() {
+    const manualInput = document.getElementById("lyricsManualInput");
+    if (!manualInput) return;
+    const val = manualInput.value.trim();
+    if (val) {
+        fetchLyricsForSong(val);
+    }
+}
+
+function startLyricsSyncLoop() {
+    stopLyricsSyncLoop();
+    if (syncedLyricsLines.length === 0) return;
+
+    lyricsSyncInterval = setInterval(() => {
+        if (!ytPlayerReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+        const currentTime = ytPlayer.getCurrentTime();
+
+        let activeIdx = -1;
+        for (let i = 0; i < syncedLyricsLines.length; i++) {
+            if (currentTime >= syncedLyricsLines[i].time - 0.25) {
+                activeIdx = i;
+            } else {
+                break;
+            }
+        }
+
+        if (activeIdx !== -1 && activeIdx !== lastActiveLyricIdx) {
+            if (lastActiveLyricIdx !== -1) {
+                const prevEl = document.getElementById(`lyric-line-${lastActiveLyricIdx}`);
+                if (prevEl) prevEl.classList.remove("active");
+            }
+            const currEl = document.getElementById(`lyric-line-${activeIdx}`);
+            const scrollBox = document.getElementById("lyricsScrollBox");
+            if (currEl && scrollBox) {
+                currEl.classList.add("active");
+                const targetScroll = currEl.offsetTop - scrollBox.offsetTop - (scrollBox.clientHeight / 2) + (currEl.clientHeight / 2);
+                scrollBox.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
+            }
+            lastActiveLyricIdx = activeIdx;
+        }
+    }, 200);
+}
+
+function stopLyricsSyncLoop() {
+    clearInterval(lyricsSyncInterval);
+    lyricsSyncInterval = null;
+}
+
 function playYouTubeVideoById(videoId, titleText, index = 0) {
     currentResultIndex = index;
     highlightActiveResult(index);
@@ -1403,6 +1783,13 @@ function playYouTubeVideoById(videoId, titleText, index = 0) {
 
     const extLink = document.getElementById("ytExternalLink");
     if (extLink) extLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+
+    if (isLyricsAutoEnabled) {
+        toggleLyricsPanel(true);
+    }
+    if (titleText && titleText !== "Utwór z linku YouTube") {
+        fetchLyricsForSong(titleText);
+    }
 
     if (!ytPlayerReady || !ytPlayer) {
         pendingVideoToPlay = { id: videoId, title: titleText, index: index };
@@ -1429,6 +1816,7 @@ function toggleYouTubePlayback() {
 }
 
 function stopYouTubePlayback() {
+    stopLyricsSyncLoop();
     if (!ytPlayerReady || !ytPlayer) return;
     ytPlayer.stopVideo();
     const trackEl = document.getElementById("ytCurrentTrack");
