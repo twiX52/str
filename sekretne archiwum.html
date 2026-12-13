@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sekretne Archiwum 💙💜</title>
 
+<!-- Przyspieszenie ładowania odtwarzacza YouTube -->
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<script src="https://www.youtube.com/iframe_api" async></script>
+
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>">
 
 <style>
@@ -1474,9 +1481,6 @@ body.theme-christmas .snowflakes-layer {
     </div>
 </div>
 
-<!-- Ładowanie oficjalnego API odtwarzacza YouTube -->
-<script src="https://www.youtube.com/iframe_api"></script>
-
 <script>
 // ====================================================
 // KONFIGURACJA ODTWARZACZA YOUTUBE I KARAOKE (LRCLIB)
@@ -1498,16 +1502,20 @@ let lyricsSyncInterval = null;
 let lastActiveLyricIdx = -1;
 let isLyricsAutoEnabled = true;
 
-function onYouTubeIframeAPIReady() {
+function createYouTubePlayer() {
+    if (ytPlayer || typeof YT === "undefined" || !YT.Player) return;
     ytPlayer = new YT.Player("ytPlayerFrame", {
         height: "155",
         width: "100%",
+        host: "https://www.youtube-nocookie.com",
         playerVars: {
             autoplay: 1,
             controls: 1,
             rel: 0,
             modestbranding: 1,
-            playsinline: 1
+            playsinline: 1,
+            iv_load_policy: 3,
+            fs: 0
         },
         events: {
             onReady: function () {
@@ -1521,6 +1529,8 @@ function onYouTubeIframeAPIReady() {
                 if (event.data === YT.PlayerState.PLAYING) {
                     setYtStatus("Odtwarzanie...");
                     startLyricsSyncLoop();
+                } else if (event.data === YT.PlayerState.BUFFERING) {
+                    setYtStatus("Buforowanie...");
                 } else {
                     stopLyricsSyncLoop();
                 }
@@ -1532,11 +1542,15 @@ function onYouTubeIframeAPIReady() {
                     setYtStatus(`Wersja zablokowana, przełączam na kolejną (${currentResultIndex + 1}/${currentSearchResults.length})...`);
                     playYouTubeVideoById(nextItem.id.videoId, nextItem.snippet.title, currentResultIndex);
                 } else {
-                    setYtStatus("Ten film ma blokadę poza YouTube (kliknij 'YT' lub uruchom stronę przez Live Server).");
+                    setYtStatus("Ten film ma blokadę poza YouTube (kliknij 'YT').");
                 }
             }
         }
     });
+}
+
+function onYouTubeIframeAPIReady() {
+    createYouTubePlayer();
 }
 
 function handleSecretGiftClick() {
@@ -1560,6 +1574,7 @@ function handleSecretGiftClick() {
 }
 
 function openMusicModal() {
+    createYouTubePlayer();
     const modal = document.getElementById("ytMusicModal");
     if (!modal) return;
     modal.classList.add("open");
@@ -1629,7 +1644,6 @@ function cleanSongTitleForLyrics(rawTitle) {
     txt.innerHTML = rawTitle;
     let cleaned = txt.value;
 
-    // Usuń nawiasy typu (Official Video), [Lyrics], (Audio), (4K), itp.
     cleaned = cleaned.replace(/\([^)]*(official|video|audio|lyrics|lyric|hd|4k|visualizer|live|remix|cover|prod|feat|ft)[^)]*\)/gi, "");
     cleaned = cleaned.replace(/\[[^\]]*(official|video|audio|lyrics|lyric|hd|4k|visualizer|live|remix|cover|prod|feat|ft)[^\]]*\]/gi, "");
     cleaned = cleaned.replace(/\|.*$/, "");
@@ -1685,7 +1699,6 @@ async function fetchLyricsForSong(rawSongTitle) {
             return;
         }
 
-        // Preferuj wynik, który posiada tekst zsynchronizowany (syncedLyrics)
         const bestMatch = data.find(item => item.syncedLyrics) || data.find(item => item.plainLyrics);
 
         if (!bestMatch) {
@@ -1775,6 +1788,7 @@ function stopLyricsSyncLoop() {
 }
 
 function playYouTubeVideoById(videoId, titleText, index = 0) {
+    createYouTubePlayer();
     currentResultIndex = index;
     highlightActiveResult(index);
 
@@ -2189,6 +2203,7 @@ function transformToSpecialTile(tile) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+    createYouTubePlayer();
     initSleighRiderPhoto();
     const savedTheme = localStorage.getItem("sekretneArchiwumTheme") || "original";
     setSiteTheme(savedTheme);
